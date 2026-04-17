@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>椰岛耘全球购 - 海南自贸港跨境购</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding-bottom: 80px;
+        }
+        
+        /* 黎锦几何纹样背景 */
+        .li-brocade-bg {
+            background-image: url("https://kimi-web-img.moonshot.cn/img/www.cn5v.com/ab6679fb46d033a86c2eac1b52529de5006305ce.jpg");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .li-brocade-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.85) 0%, rgba(180, 83, 9, 0.9) 100%);
+        }
+        
+        /* 玻璃拟态 */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .tab-active {
+            color: #d97706;
+            position: relative;
+        }
+        
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #d97706;
+            border-radius: 2px;
+        }
+        
+        .tag-hot { background: linear-gradient(135deg, #fecaca 0%, #f87171 100%); color: #991b1b; }
+        .tag-new { background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 100%); color: #166534; }
+        .tag-sale { background: linear-gradient(135deg, #fed7aa 0%, #fb923c 100%); color: #9a3412; }
+        
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+        
+        .spec-btn {
+            transition: all 0.2s;
+        }
+        
+        .spec-btn.active {
+            border-color: #d97706;
+            background: #fff7ed;
+            color: #b45309;
+            font-weight: 600;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .modal-enter { animation: modalEnter 0.3s ease-out; }
+        @keyframes modalEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* 船型屋Logo */
+        .boat-house-logo {
+            clip-path: polygon(50% 0%, 100% 40%, 85% 100%, 15% 100%, 0% 40%);
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+        
+        /* 分类图标样式 */
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .category-item {
+            transition: all 0.2s;
+        }
+        
+        .category-item:active {
+            transform: scale(0.95);
+        }
+        
+        /* 竹筒饭装饰线 */
+        .bamboo-stripe {
+            background: repeating-linear-gradient(
+                90deg,
+                #65a30d,
+                #65a30d 8px,
+                #84cc16 8px,
+                #84cc16 16px
+            );
+            height: 3px;
+            opacity: 0.6;
+        }
+        
+        /* 黎锦装饰线 */
+        .li-pattern-stripe {
+            background: repeating-linear-gradient(
+                90deg,
+                #d97706 0px,
+                #d97706 10px,
+                #f59e0b 10px,
+                #f59e0b 20px,
+                #92400e 20px,
+                #92400e 30px
+            );
+            height: 4px;
+            opacity: 0.8;
+        }
+        
+        /* 分类页面样式 */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .category-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+        }
+        
+        /* 文化卡片样式 */
+        .culture-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            color: white;
+            padding: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .culture-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+        }
+        
+        .culture-card-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .culture-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 8px;
+        }
+        
+        /* 轮播图样式 */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .carousel-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+        
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+        
+        .carousel-dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        /* 民族图标真实图片 */
+        .ethnic-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* 文化详情展开 */
+        .culture-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        
+        .culture-detail.expanded {
+            max-height: 1000px;
+        }
+        
+        .expand-btn {
+            transition: transform 0.3s;
+        }
+        
+        .expand-btn.rotated {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 顶部导航 - 黎族风格 -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-effect shadow-sm border-b-2 border-amber-200">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center space-x-3">
+                <!-- Logo - 船型屋造型 -->
+                <div class="w-12 h-12 boat-house-logo flex items-center justify-center text-2xl shadow-lg relative overflow-hidden">
+                    <span class="relative z-10">🥥</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-amber-800">椰岛耘全球购</h1>
+                    <p class="text-xs text-amber-600 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                        海南自贸港·跨境电商
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="showMessage()" class="relative p-2 text-gray-600 hover:text-amber-600 transition">
+                    <i class="fas fa-bell text-xl"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button onclick="toggleSearch()" class="p-2 text-gray-600 hover:text-amber-600 transition">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="searchBar" class="hidden px-4 pb-3">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="搜索海南特产..." 
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full bg-amber-50 border-2 border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-300 text-sm"
+                    onkeyup="handleSearch(event)">
+                <i class="fas fa-search absolute left-3.5 top-3 text-amber-400"></i>
+                <button onclick="clearSearch()" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 w-6 h-6 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pt-20 px-4 max-w-md mx-auto space-y-6">
+        
+        <!-- 首页 -->
+        <div id="homePage" class="space-y-6 slide-in">
+            
+            <!-- Hero Banner - 轮播图展示海南民族文化 -->
+            <div class="carousel-container h-64 shadow-2xl relative">
+                <!-- 轮播图1：三月三竹竿舞 -->
+                <div class="carousel-slide active" style="background-image: url('https://kimi-web-img.moonshot.cn/img/p0.ifengimg.com/9d9bc0b06f23802f3e1a2df8a6e37c97a69d6ece.jpg');">
+                    <div class="absolute inset-0 flex items-center justify-between px-6 carousel-content">
+                        <div class="text-white space-y-3 max-w-[60%]">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium border border-white/30">
+                                    <i class="fas fa-dragon mr-1"></i>三月三节庆
+                                </span>
+                            </div>
+                            <h2 class="text-2xl font-bold leading-tight">黎苗风情<br/>鲜果直达</h2>
+                            <p class="text-sm opacity-90 line-clamp-2">传承千年民族文化，品味热带鲜果</p>
+                            <button onclick="scrollToProducts()" class="mt-2 bg-white text-pink-600 px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                                立即选购 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播图2：黎族船型屋 -->
+                <div class="carousel-slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/hq.news.cn/8f0c35275efccf6a4ae9760fd348d6a99dd86ae6.jpg');">
+                    <div class="absolute inset-0 flex items-center justify-between px-6 carousel-content">
+                        <div class="text-white space-y-3 max-w-[60%]">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium border border-white/30">
+                                    <i class="fas fa-home mr-1"></i>非遗文化
+                                </span>
+                            </div>
+                            <h2 class="text-2xl font-bold leading-tight">船型古屋<br/>黎族智慧</h2>
+                            <p class="text-sm opacity-90 line-clamp-2">千年建筑技艺，舟影录文明</p>
+                            <button onclick="switchTab('culture')" class="mt-2 bg-white text-amber-700 px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                                了解更多 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播图3：黎锦纺织 -->
+                <div class="carousel-slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.cn5v.com/ab6679fb46d033a86c2eac1b52529de5006305ce.jpg');">
+                    <div class="absolute inset-0 flex items-center justify-between px-6 carousel-content">
+                        <div class="text-white space-y-3 max-w-[60%]">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium border border-white/30">
+                                    <i class="fas fa-cut mr-1"></i>纺织艺术
+                                </span>
+                            </div>
+                            <h2 class="text-2xl font-bold leading-tight">黎锦技艺<br/>千年传承</h2>
+                            <p class="text-sm opacity-90 line-clamp-2">中国纺织活化石，联合国非遗</p>
+                            <button onclick="switchTab('culture')" class="mt-2 bg-white text-amber-700 px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                                探索文化 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播图4：打柴舞 -->
+                <div class="carousel-slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/culture.taiwan.cn/9d8870c5df6c786bdfee9e5d6b44d3ef91dfba96.jpg');">
+                    <div class="absolute inset-0 flex items-center justify-between px-6 carousel-content">
+                        <div class="text-white space-y-3 max-w-[60%]">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium border border-white/30">
+                                    <i class="fas fa-music mr-1"></i>传统舞蹈
+                                </span>
+                            </div>
+                            <h2 class="text-2xl font-bold leading-tight">打柴起舞<br/>欢庆佳节</h2>
+                            <p class="text-sm opacity-90 line-clamp-2">国家级非物质文化遗产</p>
+                            <button onclick="switchTab('culture')" class="mt-2 bg-white text-amber-700 px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                                观看舞蹈 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播图5：儋州调声 -->
+                <div class="carousel-slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cul.china.com.cn/4ec622f8f2d7e3cabc4869916a2864cfd4e58411.jpg');">
+                    <div class="absolute inset-0 flex items-center justify-between px-6 carousel-content">
+                        <div class="text-white space-y-3 max-w-[60%]">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium border border-white/30">
+                                    <i class="fas fa-users mr-1"></i>儋州调声
+                                </span>
+                            </div>
+                            <h2 class="text-2xl font-bold leading-tight">南国艺苑<br/>奇葩绽放</h2>
+                            <p class="text-sm opacity-90 line-clamp-2">千年民歌，无伴奏合唱艺术</p>
+                            <button onclick="switchTab('culture')" class="mt-2 bg-white text-amber-700 px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                                聆听民歌 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 轮播指示器 -->
+                <div class="carousel-indicators">
+                    <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(2)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(3)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(4)"></div>
+                </div>
+            </div>
+
+            <!-- 民族文化快捷入口 - 使用真实图片 -->
+            <div class="glass-effect rounded-2xl p-4 shadow-sm border-2 border-amber-100">
+                <h3 class="text-sm font-bold text-amber-800 mb-3 flex items-center gap-2">
+                    <i class="fas fa-users text-amber-600"></i>
+                    海南五大民族文化
+                </h3>
+                <div class="grid grid-cols-5 gap-3">
+                    <button onclick="switchTab('culture'); scrollToCulture('li');" class="flex flex-col items-center gap-2 group">
+                        <img src="https://kimi-web-img.moonshot.cn/img/hq.news.cn/8f0c35275efccf6a4ae9760fd348d6a99dd86ae6.jpg" class="ethnic-icon group-hover:scale-110 transition-transform" alt="黎族">
+                        <span class="text-xs text-gray-600 font-medium">黎族</span>
+                    </button>
+                    <button onclick="switchTab('culture'); scrollToCulture('miao');" class="flex flex-col items-center gap-2 group">
+                        <img src="https://kimi-web-img.moonshot.cn/img/t.m.youth.cn/d1e946f1354ef7918ef69a8e0c008011d98f9bd7.jpg" class="ethnic-icon group-hover:scale-110 transition-transform" alt="苗族">
+                        <span class="text-xs text-gray-600 font-medium">苗族</span>
+                    </button>
+                    <button onclick="switchTab('culture'); scrollToCulture('danjia');" class="flex flex-col items-center gap-2 group">
+                        <img src="https://kimi-web-img.moonshot.cn/img/vip-public.people.com.cn/5194d1e8098a3feccb00e7831f274f9f6bef3e47.jpg" class="ethnic-icon group-hover:scale-110 transition-transform" alt="疍家">
+                        <span class="text-xs text-gray-600 font-medium">疍家</span>
+                    </button>
+                    <button onclick="switchTab('culture'); scrollToCulture('hui');" class="flex flex-col items-center gap-2 group">
+                        <img src="https://kimi-web-img.moonshot.cn/img/p2.cri.cn/7deccabd5926dcd10e69d6c3dc80b08a25fbfb5e.jpg" class="ethnic-icon group-hover:scale-110 transition-transform" alt="回族">
+                        <span class="text-xs text-gray-600 font-medium">回族</span>
+                    </button>
+                    <button onclick="switchTab('culture'); scrollToCulture('han');" class="flex flex-col items-center gap-2 group">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.hi.chinanews.com.cn/9198d5b17b1d7472f98dcafec8e12df35f5ed2c0.jpg" class="ethnic-icon group-hover:scale-110 transition-transform" alt="汉族">
+                        <span class="text-xs text-gray-600 font-medium">汉族</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 黎锦装饰线 -->
+            <div class="li-pattern-stripe rounded-full"></div>
+
+            <!-- 分类导航 - 使用真实水果图片 -->
+            <div class="glass-effect rounded-2xl p-4 shadow-sm border border-amber-100">
+                <div class="grid grid-cols-5 gap-4 text-center">
+                    <div class="category-item cursor-pointer" onclick="filterCategory('all')">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-xl mb-1 font-bold text-amber-700 border-2 border-amber-200">全</div>
+                        <span class="text-xs text-gray-600">全部</span>
+                    </div>
+                    <div class="category-item cursor-pointer" onclick="filterCategory('mango')">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/dcdb70d61eb1d3661e86bc510c0ab1f96a4ca197.jpg" class="category-icon mx-auto mb-1" alt="芒果">
+                        <span class="text-xs text-gray-600">芒果</span>
+                    </div>
+                    <div class="category-item cursor-pointer" onclick="filterCategory('coconut')">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/d8058f9f2469aa458a608b8ab04429d23358fbaa.jpg" class="category-icon mx-auto mb-1" alt="椰子">
+                        <span class="text-xs text-gray-600">椰子</span>
+                    </div>
+                    <div class="category-item cursor-pointer" onclick="filterCategory('lychee')">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/923dad706e75d1147b6bda916f6de319fb37b9a8.jpg" class="category-icon mx-auto mb-1" alt="荔枝">
+                        <span class="text-xs text-gray-600">荔枝</span>
+                    </div>
+                    <div class="category-item cursor-pointer" onclick="filterCategory('durian')">
+                        <img src="https://kimi-web-img.moonshot.cn/img/bpic.588ku.com/ef13a4503f1e47231bb4d4f5d1c9deb037629f7b" class="category-icon mx-auto mb-1" alt="榴莲">
+                        <span class="text-xs text-gray-600">榴莲</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 竹筒饭装饰线 -->
+            <div class="bamboo-stripe"></div>
+
+            <!-- 商品列表 -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-lg text-amber-800 flex items-center gap-2">
+                        <i class="fas fa-fire text-red-500"></i>
+                        热销推荐
+                    </h3>
+                    <div class="flex gap-2">
+                        <button onclick="sortProducts('hot')" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium hover:bg-amber-200 transition">热销</button>
+                        <button onclick="sortProducts('price')" class="px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium hover:bg-gray-200 transition">价格</button>
+                        <button onclick="sortProducts('new')" class="px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium hover:bg-gray-200 transition">新品</button>
+                    </div>
+                </div>
+                
+                <div id="productList" class="grid grid-cols-2 gap-3 pb-20"></div>
+            </div>
+        </div>
+
+        <!-- 分类页面 -->
+        <div id="categoryPage" class="hidden space-y-6 slide-in">
+            <div class="flex items-center mb-4">
+                <button onclick="switchTab('home')" class="mr-3 p-2 hover:bg-amber-50 rounded-full transition">
+                    <i class="fas fa-arrow-left text-amber-600"></i>
+                </button>
+                <h2 class="text-xl font-bold text-amber-800">商品分类</h2>
+            </div>
+            
+            <!-- 水果分类 -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-amber-700 flex items-center gap-2">
+                    <i class="fas fa-apple-alt text-red-500"></i>
+                    热带水果
+                </h3>
+                <div class="category-grid">
+                    <div class="category-card border border-amber-100" onclick="filterCategory('mango'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/dcdb70d61eb1d3661e86bc510c0ab1f96a4ca197.jpg" alt="芒果">
+                        <h4 class="font-bold text-sm text-gray-800">芒果</h4>
+                        <p class="text-xs text-gray-500 mt-1">金煌/贵妃/台农</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('lychee'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/923dad706e75d1147b6bda916f6de319fb37b9a8.jpg" alt="荔枝">
+                        <h4 class="font-bold text-sm text-gray-800">荔枝</h4>
+                        <p class="text-xs text-gray-500 mt-1">妃子笑/糯米糍</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('durian'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/bpic.588ku.com/ef13a4503f1e47231bb4d4f5d1c9deb037629f7b" alt="榴莲">
+                        <h4 class="font-bold text-sm text-gray-800">榴莲</h4>
+                        <p class="text-xs text-gray-500 mt-1">树上熟榴莲</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('pitaya'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/70dbbdc512f09a0de1bd56b76e53699eee83b68b.jpg" alt="火龙果">
+                        <h4 class="font-bold text-sm text-gray-800">火龙果</h4>
+                        <p class="text-xs text-gray-500 mt-1">红心火龙果</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('jackfruit'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/pic.huitu.com/38739d5b8dc5065aea40df0fed687acd846fb11e.jpg" alt="菠萝蜜">
+                        <h4 class="font-bold text-sm text-gray-800">菠萝蜜</h4>
+                        <p class="text-xs text-gray-500 mt-1">黄肉菠萝蜜</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('waxapple'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/7063f0cbaedf9546e201c1269506cfafd79107c3.jpg" alt="莲雾">
+                        <h4 class="font-bold text-sm text-gray-800">莲雾</h4>
+                        <p class="text-xs text-gray-500 mt-1">黑金刚莲雾</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('papaya'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/pic.huitu.com/5225845a0079d47f984ba5ffd0f5ae7c6edda3a5.jpg" alt="木瓜">
+                        <h4 class="font-bold text-sm text-gray-800">木瓜</h4>
+                        <p class="text-xs text-gray-500 mt-1">红心牛奶木瓜</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('passionfruit'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/05fc318aef62953f336677843a44c359260e4216.jpg" alt="百香果">
+                        <h4 class="font-bold text-sm text-gray-800">百香果</h4>
+                        <p class="text-xs text-gray-500 mt-1">黄金百香果</p>
+                    </div>
+                    <!-- 新增商品分类 -->
+                    <div class="category-card border border-amber-100" onclick="filterCategory('wampee'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/image.cnhnb.com/163b318b02dc9cf924dd3d3738d92faf9753a767.jpg" alt="黄皮果">
+                        <h4 class="font-bold text-sm text-gray-800">黄皮果</h4>
+                        <p class="text-xs text-gray-500 mt-1">海南鸡心黄皮</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('sugarapple'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/5b0988e595225.cdn.sohucs.com/ca5bcf4acb19bb6cf4ecf4593245c08b3ef439b3.jpeg" alt="番荔枝">
+                        <h4 class="font-bold text-sm text-gray-800">番荔枝</h4>
+                        <p class="text-xs text-gray-500 mt-1">释迦果/佛头果</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('longan'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/g-search3.alicdn.com/881e6b407a6c7ad4ef8ddd2e5dbb0ebab5cfe795.webp" alt="龙眼">
+                        <h4 class="font-bold text-sm text-gray-800">龙眼</h4>
+                        <p class="text-xs text-gray-500 mt-1">石硖龙眼</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('starfruit'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/c54a48e4a96b39b8605a532fa1d289ed38fa9a2c.jpg" alt="杨桃">
+                        <h4 class="font-bold text-sm text-gray-800">杨桃</h4>
+                        <p class="text-xs text-gray-500 mt-1">红龙杨桃</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('guava'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/g-search3.alicdn.com/dd2f821a7402767ec7a5e727bf4fb7a429b0dc56.jpg" alt="番石榴">
+                        <h4 class="font-bold text-sm text-gray-800">番石榴</h4>
+                        <p class="text-xs text-gray-500 mt-1">红心芭乐</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('eggfruit'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img14.360buyimg.com/057b7b7b22f787eaa551662da2cdaddd59d44e98.jpg" alt="蛋黄果">
+                        <h4 class="font-bold text-sm text-gray-800">蛋黄果</h4>
+                        <p class="text-xs text-gray-500 mt-1">鸡蛋果</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 椰子制品 -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-amber-700 flex items-center gap-2">
+                    <i class="fas fa-tree text-green-600"></i>
+                    椰子系列
+                </h3>
+                <div class="category-grid">
+                    <div class="category-card border border-amber-100" onclick="filterCategory('coconut'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/d8058f9f2469aa458a608b8ab04429d23358fbaa.jpg" alt="椰青">
+                        <h4 class="font-bold text-sm text-gray-800">新鲜椰青</h4>
+                        <p class="text-xs text-gray-500 mt-1">现摘椰青</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('old-coconut'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/imgservice.suning.cn/6e11de23fea59c5e8e631ebe2b998eac1bb8cd19.jpg" class="rounded-full w-[60px] h-[60px] object-cover mx-auto mb-2" alt="老椰子">
+                        <h4 class="font-bold text-sm text-gray-800">老椰子</h4>
+                        <p class="text-xs text-gray-500 mt-1">炖汤专用</p>
+                    </div>
+                    <div class="category-card border border-amber-100" onclick="filterCategory('combo'); switchTab('home');">
+                        <img src="https://kimi-web-img.moonshot.cn/img/imgs.699pic.com/e3bc3e7530ad230e7af071dbe8ce7e4a4bfa0b0c.v1" alt="椰子鸡">
+                        <h4 class="font-bold text-sm text-gray-800">椰子鸡</h4>
+                        <p class="text-xs text-gray-500 mt-1">文昌鸡套餐</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文化页面 - 丰富详细内容 -->
+        <div id="culturePage" class="hidden space-y-6 slide-in pb-24">
+            <div class="flex items-center mb-4">
+                <button onclick="switchTab('home')" class="mr-3 p-2 hover:bg-amber-50 rounded-full transition">
+                    <i class="fas fa-arrow-left text-amber-600"></i>
+                </button>
+                <h2 class="text-xl font-bold text-amber-800">海南民族文化</h2>
+            </div>
+
+            <!-- 黎族文化 - 详细版 -->
+            <div id="culture-li" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/hq.news.cn/8f0c35275efccf6a4ae9760fd348d6a99dd86ae6.jpg');" onclick="toggleCultureDetail('li')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">黎族文化 - 海南最早居民</span>
+                    <h3 class="text-xl font-bold mb-2">船型屋与黎锦</h3>
+                    <p class="text-sm opacity-90 mb-3">黎族是海南最早的居民，人口约150万，主要分布在五指山、琼中、保亭等地。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">🏠 船型屋</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🧵 黎锦</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">💃 打柴舞</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-li" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-amber-800 mb-2">🏠 船型屋建筑</h4>
+                        <p class="leading-relaxed">船型屋是黎族传统民居，因形似倒扣的船只而得名。采用竹木构架、茅草覆顶，圆拱造型利于抵御台风。白查村船型屋群落被列为国家非物质文化遗产，是研究黎族建筑文化的活化石。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-800 mb-2">🧵 黎锦技艺</h4>
+                        <p class="leading-relaxed">黎锦是中国最早的棉纺织品，已有3000多年历史。采用腰机织造，图案以人形纹、动物纹、植物纹为主，色彩鲜艳，工艺精湛。2009年被列入联合国非物质文化遗产名录，被誉为中国纺织史上的"活化石"。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-800 mb-2">💃 打柴舞</h4>
+                        <p class="leading-relaxed">又称竹竿舞，是黎族最具代表性的舞蹈。舞者在开合的竹竿间跳跃，节奏明快，动作矫健。起源于丧葬习俗，现已成为节庆表演项目，2006年列入国家级非物质文化遗产。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-800 mb-2">🍶 山兰酒</h4>
+                        <p class="leading-relaxed">黎族传统美酒，用山兰糯米酿制，酒糟与酒液混合饮用，甜中带辣，是节庆待客必备饮品。酿造技艺代代相传，体现了黎族农耕文化。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 苗族文化 - 详细版 -->
+            <div id="culture-miao" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/t.m.youth.cn/d1e946f1354ef7918ef69a8e0c008011d98f9bd7.jpg');" onclick="toggleCultureDetail('miao')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">苗族文化 - 明代迁入</span>
+                    <h3 class="text-xl font-bold mb-2">蜡染与苗绣</h3>
+                    <p class="text-sm opacity-90 mb-3">海南苗族明代从广西、湖南迁入，人口约8万，主要聚居在琼中、保亭、五指山等中部山区。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">🎨 蜡染</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🧵 苗绣</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🍚 三色饭</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-miao" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-blue-800 mb-2">🎨 蜡染技艺</h4>
+                        <p class="leading-relaxed">海南苗族蜡染采用蜂蜡绘制图案，浸染后形成蓝底白花的独特效果。图案多为几何纹、螺旋纹，寓意吉祥。蜡染布用于制作衣裙、头帕，是苗族妇女必备技艺。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-800 mb-2">🧵 苗绣工艺</h4>
+                        <p class="leading-relaxed">苗绣色彩艳丽，以红、黄、绿为主色调，采用平绣、辫绣、结绣等技法。图案多为龙、凤、花、鸟，构图饱满，寓意美好。一套苗族盛装需绣制数年，是苗族文化的瑰宝。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-800 mb-2">🍚 三色饭</h4>
+                        <p class="leading-relaxed">苗族传统美食，用黄姜、红蓝草、枫叶等天然植物染制糯米，蒸成黄、红、黑三色饭。色彩鲜艳，清香可口，是"三月三"节庆必备食品，象征吉祥如意。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-800 mb-2">🎵 苗歌苗舞</h4>
+                        <p class="leading-relaxed">苗族民歌高亢悠扬，多即兴演唱，内容涉及爱情、劳动、历史。舞蹈以芦笙舞最具特色，节奏欢快，动作矫健，常在节庆时表演。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 疍家文化 - 详细版 -->
+            <div id="culture-danjia" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/vip-public.people.com.cn/5194d1e8098a3feccb00e7831f274f9f6bef3e47.jpg');" onclick="toggleCultureDetail('danjia')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">疍家文化 - 海上吉普赛</span>
+                    <h3 class="text-xl font-bold mb-2">渔耕文化</h3>
+                    <p class="text-sm opacity-90 mb-3">疍家人世代以船为家，被称为"海上吉普赛人"，主要分布在陵水、三亚、琼海等沿海地区。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">⚓ 渔船</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🎵 咸水歌</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🦐 海鲜干货</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-danjia" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-sky-800 mb-2">⚓ 渔排生活</h4>
+                        <p class="leading-relaxed">疍家人世代居住海上，以渔排为家，靠捕鱼为生。陵水新村港疍家渔排是海南最大海上渔村，数千户渔排连片，形成独特的"海上街市"景观，是体验疍家文化的最佳去处。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sky-800 mb-2">🎵 咸水歌</h4>
+                        <p class="leading-relaxed">疍家民歌又称咸水歌，在海上劳作时即兴演唱，歌词多为爱情、劳动内容。旋律悠扬婉转，具有浓郁海洋气息，是疍家人情感表达的重要方式。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sky-800 mb-2">🦐 海鲜干货</h4>
+                        <p class="leading-relaxed">疍家人擅长制作海鲜干货，鱿鱼干、虾米、鱼干等品质上乘。采用传统日晒工艺，保留海鲜原味，是海南特产的重要组成。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sky-800 mb-2">🚣 传统捕捞</h4>
+                        <p class="leading-relaxed">疍家人掌握独特的捕捞技艺，包括潜水捕鱼、围网捕捞、延绳钓等。对海洋潮汐、鱼群习性有深刻理解，形成了独特的海洋知识体系。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 回族文化 - 详细版 -->
+            <div id="culture-hui" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/p2.cri.cn/7deccabd5926dcd10e69d6c3dc80b08a25fbfb5e.jpg');" onclick="toggleCultureDetail('hui')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">回族文化 - 伊斯兰风情</span>
+                    <h3 class="text-xl font-bold mb-2">伊斯兰风情</h3>
+                    <p class="text-sm opacity-90 mb-3">海南回族主要聚居在三亚回辉村、回新村，人口约1万，是古波斯、阿拉伯后裔，保留完整的伊斯兰传统。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">🕌 清真寺</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🥘 清真美食</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🌙 开斋节</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-hui" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-2">🕌 清真寺建筑</h4>
+                        <p class="leading-relaxed">三亚凤凰清真寺是海南最大清真寺，融合伊斯兰与岭南建筑风格。白色穹顶、尖塔高耸，是回族宗教活动中心。每日五次礼拜，每周五主麻日聚集礼拜，宗教氛围浓厚。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-2">🥘 清真美食</h4>
+                        <p class="leading-relaxed">海南回族饮食严格遵循清真规范，擅长制作牛羊肉料理。回辉村煎饼、椰丝糯米粑、酸鱼汤等独具特色。三亚清真美食街汇集各类回族小吃，是品尝清真美食的好去处。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-2">🌙 传统节日</h4>
+                        <p class="leading-relaxed">开斋节、古尔邦节是回族最盛大节日。开斋节历时一个月斋戒后庆祝，家家户户炸油香、宰牛羊，拜访亲友，互道祝福。节日期间清真寺举行盛大会礼，场面庄严隆重。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-800 mb-2">📿 宗教生活</h4>
+                        <p class="leading-relaxed">回族全民信仰伊斯兰教，日常生活中严格遵守教规。男子多戴白帽，女子戴头巾，每日五次礼拜，注重清洁卫生，禁食猪肉，婚丧嫁娶遵循宗教仪轨。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 汉族文化 - 详细版 -->
+            <div id="culture-han" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.hi.chinanews.com.cn/9198d5b17b1d7472f98dcafec8e12df35f5ed2c0.jpg');" onclick="toggleCultureDetail('han')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">汉族文化 - 多元融合</span>
+                    <h3 class="text-xl font-bold mb-2">琼剧与军坡节</h3>
+                    <p class="text-sm opacity-90 mb-3">海南汉族人口约800万，文化融合闽南、客家、南洋元素，形成独特的海南汉文化。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">🎭 琼剧</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🎪 军坡节</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🏛️ 骑楼老街</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-han" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-orange-800 mb-2">🎭 琼剧艺术</h4>
+                        <p class="leading-relaxed">琼剧是海南传统戏曲，源于明代弋阳腔，融合闽南戏、潮剧元素。唱腔高亢激越，表演细腻生动，代表剧目《红叶题诗》《搜书院》等。2008年列入国家级非物质文化遗产，是海南文化名片。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-orange-800 mb-2">🎪 军坡节</h4>
+                        <p class="leading-relaxed">军坡节是海南最盛大民俗活动，纪念南北朝冼夫人。每年农历二月至三月，各地轮流举办，有穿杖、舞狮、过火山等惊险表演，场面壮观，吸引数十万民众参与。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-orange-800 mb-2">🏛️ 骑楼老街</h4>
+                        <p class="leading-relaxed">海口骑楼老街是海南最大骑楼建筑群，始建于清末民初，融合南洋建筑风格。斑驳墙面、精致雕花，见证了海南"下南洋"历史。现为文化旅游街区，汇集海南特色小吃与工艺品。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-orange-800 mb-2">🎵 儋州调声</h4>
+                        <p class="leading-relaxed">儋州调声是海南汉族独特民歌形式，源于西汉，被誉为"南国艺苑奇葩"。无伴奏合唱，男女对唱，歌声悠扬，舞姿优美。2006年列入国家级非物质文化遗产，是儋州文化标志。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三月三节庆 - 详细版 -->
+            <div id="culture-sanyuesan" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/p0.ifengimg.com/9d9bc0b06f23802f3e1a2df8a6e37c97a69d6ece.jpg');" onclick="toggleCultureDetail('sanyuesan')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">传统节日 - 法定假日</span>
+                    <h3 class="text-xl font-bold mb-2">三月三节庆</h3>
+                    <p class="text-sm opacity-90 mb-3">农历三月初三是海南黎族苗族最盛大的传统节日，全省放假两天庆祝。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">💃 对歌跳舞</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🎋 竹竿舞</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🍶 山兰酒</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-sanyuesan" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-pink-800 mb-2">📅 节日由来</h4>
+                        <p class="leading-relaxed">三月三源于黎族祖先纪念传说，相传远古时期黎族祖先遭遇灾难，在农历三月初三这天获得重生。后人为纪念祖先，每年此日盛装聚会，载歌载舞，相沿成俗，已有数千年历史。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-pink-800 mb-2">💃 节庆活动</h4>
+                        <p class="leading-relaxed">节日期间，黎族苗族同胞身着盛装，举行对歌、跳舞、射箭、摔跤等活动。青年男女借以对歌传情，寻觅伴侣。万人竹竿舞、千人长桌宴是节日高潮，场面震撼。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-pink-800 mb-2">🍶 传统美食</h4>
+                        <p class="leading-relaxed">节日必备山兰酒、三色饭、竹筒饭、鱼茶等特色美食。山兰酒甜中带辣，三色饭色彩鲜艳，鱼茶风味独特。家家户户备办丰盛酒菜，款待宾客，通宵达旦欢庆。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-pink-800 mb-2">🎪 现代庆典</h4>
+                        <p class="leading-relaxed">如今三月三已成为海南法定假日，全省举办盛大庆祝活动。主会场设在五指山、保亭等地，举行祭祀大典、民族歌舞、体育竞技等活动，吸引海内外游客参与，成为展示海南民族文化的重要窗口。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 儋州调声 - 详细版 -->
+            <div id="culture-diaosheng" class="culture-card cursor-pointer" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cul.china.com.cn/4ec622f8f2d7e3cabc4869916a2864cfd4e58411.jpg');" onclick="toggleCultureDetail('diaosheng')">
+                <div class="culture-card-content">
+                    <span class="culture-tag">非遗文化 - 国家非遗</span>
+                    <h3 class="text-xl font-bold mb-2">儋州调声</h3>
+                    <p class="text-sm opacity-90 mb-3">儋州调声是海南汉族独特的民歌形式，起源于西汉时期，被誉为"南国艺苑奇葩"。</p>
+                    <div class="flex gap-2 text-xs mb-2">
+                        <span class="bg-white/20 px-2 py-1 rounded">🎵 无伴奏合唱</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">💃 集体舞</span>
+                        <span class="bg-white/20 px-2 py-1 rounded">🏆 国家非遗</span>
+                    </div>
+                    <i class="fas fa-chevron-down expand-btn text-white/70"></i>
+                </div>
+            </div>
+            <div id="detail-diaosheng" class="culture-detail glass-effect rounded-2xl p-4 border border-amber-100">
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div>
+                        <h4 class="font-bold text-purple-800 mb-2">🎵 艺术特色</h4>
+                        <p class="leading-relaxed">儋州调声是中国民间音乐瑰宝，采用无伴奏合唱形式，男女分声部对唱。旋律优美动听，节奏明快活泼，歌词即兴创作，内容涉及爱情、劳动、生活。演唱时配以舞蹈动作，载歌载舞，极具感染力。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-purple-800 mb-2">📜 历史传承</h4>
+                        <p class="leading-relaxed">儋州调声源于西汉"军傩"，历经2000多年传承发展。宋代苏轼谪居儋州时，曾参与调声活动并赋诗赞美。世代口传心授，在儋州乡村广泛流传，是儋州人文化生活的重要组成部分。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-purple-800 mb-2">🎪 表演形式</h4>
+                        <p class="leading-relaxed">调声表演少则数人，多则成百上千人。男女青年身着盛装，手拉手围成圆圈，边唱边舞。歌声此起彼伏，舞姿优美整齐，场面热烈欢快。中秋歌节是调声盛会，万人空巷，歌声彻夜不息。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-purple-800 mb-2">🏆 文化价值</h4>
+                        <p class="leading-relaxed">2006年儋州调声列入首批国家级非物质文化遗产名录。被誉为"南国艺苑奇葩"，是中国民间音乐的重要代表。近年来通过进校园、进景区等方式，这一古老艺术焕发新的生机。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 购物车页面 -->
+        <div id="cartPage" class="hidden slide-in pb-24">
+            <h2 class="text-xl font-bold text-amber-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-shopping-basket text-amber-600"></i>
+                购物车
+                <span id="cartCount" class="text-sm font-normal text-gray-500">(0)</span>
+            </h2>
+            <div id="cartList" class="space-y-3"></div>
+            <div id="emptyCart" class="hidden text-center py-20">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-amber-100 flex items-center justify-center text-4xl">
+                    🛒
+                </div>
+                <p class="text-gray-500 mb-4">购物车是空的</p>
+                <button onclick="switchTab('home')" class="px-6 py-2.5 bg-amber-500 text-white rounded-full text-sm font-medium shadow-lg hover:bg-amber-600 transition">
+                    去逛逛
+                </button>
+            </div>
+        </div>
+
+        <!-- 订单页面 - 保留功能 -->
+        <div id="orderPage" class="hidden slide-in">
+            <h2 class="text-xl font-bold text-amber-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-file-alt text-amber-600"></i>
+                我的订单
+            </h2>
+            <div class="flex space-x-4 mb-6 border-b border-amber-200 pb-2 overflow-x-auto hide-scrollbar">
+                <button class="tab-active pb-2 text-sm font-medium whitespace-nowrap" onclick="filterOrders('all')">全部</button>
+                <button class="text-gray-500 pb-2 text-sm font-medium whitespace-nowrap" onclick="filterOrders('pending')">待付款</button>
+                <button class="text-gray-500 pb-2 text-sm font-medium whitespace-nowrap" onclick="filterOrders('shipping')">待发货</button>
+                <button class="text-gray-500 pb-2 text-sm font-medium whitespace-nowrap" onclick="filterOrders('completed')">已完成</button>
+            </div>
+            <div id="orderList" class="space-y-3"></div>
+        </div>
+
+        <!-- 我的页面 -->
+        <div id="profilePage" class="hidden slide-in">
+            <!-- 用户信息卡片 - 黎锦风格 -->
+            <div class="li-brocade-bg rounded-3xl p-6 text-white mb-6 shadow-xl relative overflow-hidden h-40">
+                <div class="relative z-10 flex items-center space-x-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl border-2 border-white/30 shadow-inner">
+                        👤
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">海南特产爱好者</h3>
+                        <p class="text-sm opacity-90 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></span>
+                            VIP会员
+                        </p>
+                    </div>
+                    <button onclick="showSettings()" class="ml-auto w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition backdrop-blur">
+                        <i class="fas fa-cog text-white"></i>
+                    </button>
+                </div>
+                
+                <div class="flex justify-between mt-6 text-center relative z-10">
+                    <div onclick="showFavorites()" class="cursor-pointer hover:bg-white/10 rounded-xl p-2 transition">
+                        <p class="text-2xl font-bold">12</p>
+                        <p class="text-xs opacity-80">收藏</p>
+                    </div>
+                    <div onclick="showCoupons()" class="cursor-pointer hover:bg-white/10 rounded-xl p-2 transition">
+                        <p class="text-2xl font-bold">5</p>
+                        <p class="text-xs opacity-80">优惠券</p>
+                    </div>
+                    <div onclick="showPoints()" class="cursor-pointer hover:bg-white/10 rounded-xl p-2 transition">
+                        <p class="text-2xl font-bold">2800</p>
+                        <p class="text-xs opacity-80">积分</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 功能列表 -->
+            <div class="glass-effect rounded-2xl overflow-hidden shadow-sm mb-4 border border-amber-100">
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-amber-50 transition" onclick="showAddress()">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">收货地址</span>
+                    </div>
+                    <div class="flex items-center text-gray-400">
+                        <span class="text-xs mr-2">3个</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </div>
+                </div>
+                
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-amber-50 transition" onclick="showOrderPage()">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">我的订单</span>
+                    </div>
+                    <div class="flex items-center text-gray-400">
+                        <span class="text-xs mr-2 text-blue-500">查看全部</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </div>
+                </div>
+                
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-amber-50 transition" onclick="showService()">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">客服中心</span>
+                    </div>
+                    <div class="flex items-center text-gray-400">
+                        <span class="text-xs mr-2 text-green-500">在线</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </div>
+                </div>
+                
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-amber-50 transition" onclick="switchTab('culture')">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">民族文化</span>
+                    </div>
+                    <div class="flex items-center text-gray-400">
+                        <span class="text-xs mr-2 text-amber-600">了解海南</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </div>
+                </div>
+                
+                <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-amber-50 transition" onclick="showSettings()">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">设置</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <button onclick="confirmLogout()" class="w-full py-3.5 text-red-500 font-medium text-sm bg-white rounded-2xl shadow-sm hover:bg-red-50 transition border border-gray-100">
+                退出登录
+            </button>
+        </div>
+    </main>
+
+    <!-- 底部导航 - 五个功能全部保留 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-amber-200 px-2 py-2 z-50 pb-safe">
+        <div class="flex justify-around items-center max-w-md mx-auto relative">
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-8 bg-gradient-to-b from-amber-400 to-amber-600 opacity-20" style="clip-path: polygon(50% 0%, 100% 100%, 0% 100%);"></div>
+            
+            <button onclick="switchTab('home')" class="nav-tab tab-active flex flex-col items-center space-y-1 p-2" data-tab="home">
+                <i class="fas fa-home text-lg mb-0.5"></i>
+                <span class="text-[10px]">首页</span>
+            </button>
+            <button onclick="switchTab('category')" class="nav-tab flex flex-col items-center space-y-1 p-2 text-gray-400" data-tab="category">
+                <i class="fas fa-th-large text-lg mb-0.5"></i>
+                <span class="text-[10px]">分类</span>
+            </button>
+            <button onclick="switchTab('culture')" class="nav-tab flex flex-col items-center space-y-1 p-2 text-gray-400" data-tab="culture">
+                <i class="fas fa-landmark text-lg mb-0.5"></i>
+                <span class="text-[10px]">文化</span>
+            </button>
+            <button onclick="switchTab('cart')" class="nav-tab flex flex-col items-center space-y-1 p-2 text-gray-400 relative" data-tab="cart">
+                <div class="relative">
+                    <i class="fas fa-shopping-cart text-lg mb-0.5"></i>
+                    <span id="navCartBadge" class="cart-badge hidden">0</span>
+                </div>
+                <span class="text-[10px]">购物车</span>
+            </button>
+            <button onclick="switchTab('profile')" class="nav-tab flex flex-col items-center space-y-1 p-2 text-gray-400" data-tab="profile">
+                <i class="fas fa-user text-lg mb-0.5"></i>
+                <span class="text-[10px]">我的</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 商品详情模态框 -->
+    <div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto modal-enter">
+            <div class="relative">
+                <img id="modalImage" src="" alt="" class="w-full h-64 object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-black/30 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-black/40 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <span id="modalTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-2"></span>
+                </div>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <h3 id="modalTitle" class="text-xl font-bold text-gray-800 mb-1"></h3>
+                    <p id="modalDesc" class="text-sm text-gray-500"></p>
+                </div>
+                
+                <div class="flex items-end space-x-2">
+                    <span id="modalPrice" class="text-2xl font-bold text-red-500"></span>
+                    <span id="modalOriginalPrice" class="text-sm text-gray-400 line-through"></span>
+                </div>
+
+                <div class="flex items-center space-x-3 text-xs text-gray-600 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-500"></i> 产地直发</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-500"></i> 坏果包赔</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-green-500"></i> 48h发货</span>
+                </div>
+
+                <div>
+                    <p class="text-sm font-bold text-gray-700 mb-2">规格选择</p>
+                    <div class="flex space-x-2" id="specContainer">
+                        <button onclick="selectSpec('normal')" id="spec-normal" class="spec-btn active px-4 py-2 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-700 text-sm font-medium transition">精品装</button>
+                        <button onclick="selectSpec('gift')" id="spec-gift" class="spec-btn px-4 py-2 rounded-xl border border-gray-200 text-gray-600 text-sm transition hover:border-gray-300">礼盒装</button>
+                        <button onclick="selectSpec('family')" id="spec-family" class="spec-btn px-4 py-2 rounded-xl border border-gray-200 text-gray-600 text-sm transition hover:border-gray-300">家庭装</button>
+                    </div>
+                    <p id="specDesc" class="text-xs text-gray-500 mt-2">精品装：单果精选，适合个人品尝</p>
+                </div>
+
+                <div>
+                    <p class="text-sm font-bold text-gray-700 mb-2">数量</p>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="changeModalQuantity(-1)" class="w-10 h-10 rounded-xl border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition active:scale-95">
+                            <i class="fas fa-minus text-xs"></i>
+                        </button>
+                        <span id="modalQuantity" class="text-lg font-medium w-8 text-center">1</span>
+                        <button onclick="changeModalQuantity(1)" class="w-10 h-10 rounded-xl border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition active:scale-95">
+                            <i class="fas fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3 pt-2">
+                    <button onclick="addToCartFromModal()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-amber-200 hover:shadow-xl transition active:scale-[0.98]">
+                        加入购物车
+                    </button>
+                    <button onclick="buyNow()" class="flex-1 bg-gradient-to-r from-red-500 to-pink-600 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-red-200 hover:shadow-xl transition active:scale-[0.98]">
+                        立即购买
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl hidden z-50 flex items-center space-x-2 min-w-max">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span id="toastMessage" class="text-sm font-medium"></span>
+    </div>
+
+    <script>
+        // 商品数据 - 修改后的合理价格体系
+        const products = [
+            {
+                id: 1,
+                name: "海南金煌芒果",
+                category: "mango",
+                price: 39.9,
+                originalPrice: 59.9,
+                image: "https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/cef7cde2d608ee717f9ee47ed9bb536ee720e159.jpg",
+                desc: "核薄肉厚，香甜多汁，单果400g+",
+                tag: "hot",
+                tagText: "热销",
+                sales: 1200,
+                specs: {
+                    normal: { name: "精品装", price: 39.9, desc: "单果精选，适合个人品尝（3斤装）" },
+                    gift: { name: "礼盒装", price: 68.0, desc: "精美礼盒，送礼首选（5斤装）" },
+                    family: { name: "家庭装", price: 98.0, desc: "大份量实惠装，全家共享（10斤装）" }
+                }
+            },
+            {
+                id: 2,
+                name: "海南椰青",
+                category: "coconut",
+                price: 49.9,
+                originalPrice: 69.9,
+                image: "https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/d81cebf26644b40f7727109c67626844926c46fa.jpg",
+                desc: "新鲜采摘，汁水清甜，送开椰器",
+                tag: "new",
+                tagText: "新品",
+                sales: 800,
+                specs: {
+                    normal: { name: "精品装", price: 49.9, desc: "2个装，单果1000g+" },
+                    gift: { name: "礼盒装", price: 88.0, desc: "4个装，精美礼盒" },
+                    family: { name: "家庭装", price: 128.0, desc: "9个装，超值家庭分享" }
+                }
+            },
+            {
+                id: 3,
+                name: "海南妃子笑荔枝",
+                category: "lychee",
+                price: 68.0,
+                originalPrice: 88.0,
+                image: "https://kimi-web-img.moonshot.cn/img/www.freshplaza.cn/d1eccf6317f67675d85463693b49d1d61756bc36.jpg",
+                desc: "核小肉厚，晶莹剔透，冷链直达",
+                tag: "hot",
+                tagText: "爆款",
+                sales: 2300,
+                specs: {
+                    normal: { name: "精品装", price: 68.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 128.0, desc: "4斤装，高端礼盒" },
+                    family: { name: "家庭装", price: 238.0, desc: "8斤装，全家享用" }
+                }
+            },
+            {
+                id: 4,
+                name: "海南榴莲",
+                category: "durian",
+                price: 128.0,
+                originalPrice: 168.0,
+                image: "https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/da374e6157e812736d5ba337176dfe7170cf211c.jpg",
+                desc: "树上熟，软糯香甜，包四房",
+                tag: "sale",
+                tagText: "特惠",
+                sales: 500,
+                specs: {
+                    normal: { name: "精品装", price: 128.0, desc: "2-3斤，精选A果" },
+                    gift: { name: "礼盒装", price: 218.0, desc: "4-5斤，礼盒包装" },
+                    family: { name: "家庭装", price: 398.0, desc: "8-10斤，整箱批发" }
+                }
+            },
+            {
+                id: 5,
+                name: "海南红心火龙果",
+                category: "pitaya",
+                price: 35.0,
+                originalPrice: 45.0,
+                image: "https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/70dbbdc512f09a0de1bd56b76e53699eee83b68b.jpg",
+                desc: "皮薄肉红，富含花青素，甜度20+",
+                tag: "hot",
+                tagText: "热销",
+                sales: 1500,
+                specs: {
+                    normal: { name: "精品装", price: 35.0, desc: "3斤装，中大果" },
+                    gift: { name: "礼盒装", price: 65.0, desc: "5斤装，礼盒" },
+                    family: { name: "家庭装", price: 108.0, desc: "10斤装，家庭实惠" }
+                }
+            },
+            {
+                id: 6,
+                name: "海南菠萝蜜",
+                category: "jackfruit",
+                price: 58.0,
+                originalPrice: 78.0,
+                image: "https://kimi-web-img.moonshot.cn/img/pic.huitu.com/38739d5b8dc5065aea40df0fed687acd846fb11e.jpg",
+                desc: "果肉饱满，香甜浓郁，现摘现发",
+                tag: "new",
+                tagText: "上新",
+                sales: 600,
+                specs: {
+                    normal: { name: "精品装", price: 58.0, desc: "果肉3斤装" },
+                    gift: { name: "礼盒装", price: 108.0, desc: "果肉6斤装，礼盒" },
+                    family: { name: "家庭装", price: 188.0, desc: "整果15-20斤" }
+                }
+            },
+            {
+                id: 7,
+                name: "海南木瓜",
+                category: "papaya",
+                price: 29.9,
+                originalPrice: 39.9,
+                image: "https://kimi-web-img.moonshot.cn/img/pic.huitu.com/5225845a0079d47f984ba5ffd0f5ae7c6edda3a5.jpg",
+                desc: "红心牛奶木瓜，软糯香甜",
+                tag: "sale",
+                tagText: "促销",
+                sales: 900,
+                specs: {
+                    normal: { name: "精品装", price: 29.9, desc: "3斤装，2-3个" },
+                    gift: { name: "礼盒装", price: 55.0, desc: "5斤装，精选大果" },
+                    family: { name: "家庭装", price: 88.0, desc: "10斤装，家庭装" }
+                }
+            },
+            {
+                id: 8,
+                name: "海南莲雾",
+                category: "waxapple",
+                price: 45.0,
+                originalPrice: 55.0,
+                image: "https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/7063f0cbaedf9546e201c1269506cfafd79107c3.jpg",
+                desc: "黑金刚品种，清脆多汁，补水神器",
+                tag: "hot",
+                tagText: "推荐",
+                sales: 700,
+                specs: {
+                    normal: { name: "精品装", price: 45.0, desc: "2斤装，精选" },
+                    gift: { name: "礼盒装", price: 88.0, desc: "4斤装，礼盒" },
+                    family: { name: "家庭装", price: 158.0, desc: "8斤装，家庭分享" }
+                }
+            },
+            {
+                id: 9,
+                name: "海南黄金百香果",
+                category: "passionfruit",
+                price: 42.0,
+                originalPrice: 52.0,
+                image: "https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/05fc318aef62953f336677843a44c359260e4216.jpg",
+                desc: "钦蜜9号，纯甜无酸，维C之王",
+                tag: "new",
+                tagText: "新品",
+                sales: 1100,
+                specs: {
+                    normal: { name: "精品装", price: 42.0, desc: "3斤装，中大果" },
+                    gift: { name: "礼盒装", price: 78.0, desc: "5斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 138.0, desc: "10斤装，家庭实惠" }
+                }
+            },
+            {
+                id: 10,
+                name: "海南椰子鸡套餐",
+                category: "combo",
+                price: 88.0,
+                originalPrice: 108.0,
+                image: "https://kimi-web-img.moonshot.cn/img/imgs.699pic.com/e3bc3e7530ad230e7af071dbe8ce7e4a4bfa0b0c.v1",
+                desc: "文昌鸡+椰青，配料齐全，顺丰冷链",
+                tag: "hot",
+                tagText: "套餐",
+                sales: 300,
+                specs: {
+                    normal: { name: "精品装", price: 88.0, desc: "1-2人份，半只鸡" },
+                    gift: { name: "礼盒装", price: 158.0, desc: "2-3人份，整只鸡，礼盒" },
+                    family: { name: "家庭装", price: 268.0, desc: "4-6人份，整只鸡+配菜" }
+                }
+            },
+            {
+                id: 11,
+                name: "海南贵妃芒",
+                category: "mango",
+                price: 45.0,
+                originalPrice: 65.0,
+                image: "https://kimi-web-img.moonshot.cn/img/imgservice.suning.cn/182abb711e5fe718e873f6d323cc2438ed827dc4.jpg_800w_800h_4e_80Q_is",
+                desc: "色泽艳丽，果肉细腻，香甜可口",
+                tag: "hot",
+                tagText: "热销",
+                sales: 980,
+                specs: {
+                    normal: { name: "精品装", price: 45.0, desc: "3斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 78.0, desc: "5斤装，礼盒" },
+                    family: { name: "家庭装", price: 128.0, desc: "10斤装" }
+                }
+            },
+            {
+                id: 12,
+                name: "海南台农芒果",
+                category: "mango",
+                price: 35.0,
+                originalPrice: 48.0,
+                image: "https://kimi-web-img.moonshot.cn/img/imgservice.suning.cn/824fd04b784734acd03f5700bb169ca91f4053f3.jpg_800w_800h_4e_80Q_is",
+                desc: "香味浓郁，口感细腻，甜度适中",
+                tag: "sale",
+                tagText: "促销",
+                sales: 850,
+                specs: {
+                    normal: { name: "精品装", price: 35.0, desc: "3斤装" },
+                    gift: { name: "礼盒装", price: 58.0, desc: "5斤装，礼盒" },
+                    family: { name: "家庭装", price: 98.0, desc: "10斤装" }
+                }
+            },
+            {
+                id: 13,
+                name: "海南老椰子",
+                category: "coconut",
+                price: 38.0,
+                originalPrice: 48.0,
+                image: "https://kimi-web-img.moonshot.cn/img/imgservice.suning.cn/6e11de23fea59c5e8e631ebe2b998eac1bb8cd19.jpg",
+                desc: "椰肉厚实，椰香浓郁，适合炖汤",
+                tag: "hot",
+                tagText: "热销",
+                sales: 720,
+                specs: {
+                    normal: { name: "精品装", price: 38.0, desc: "2个装" },
+                    gift: { name: "礼盒装", price: 68.0, desc: "4个装，礼盒" },
+                    family: { name: "家庭装", price: 108.0, desc: "8个装" }
+                }
+            },
+            {
+                id: 14,
+                name: "海南糯米糍荔枝",
+                category: "lychee",
+                price: 88.0,
+                originalPrice: 108.0,
+                image: "https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/afe0595072247ca0281d48ed7e67775eaf981834.jpg",
+                desc: "果肉饱满，核小肉厚，甜度高",
+                tag: "new",
+                tagText: "新品",
+                sales: 650,
+                specs: {
+                    normal: { name: "精品装", price: 88.0, desc: "2斤装" },
+                    gift: { name: "礼盒装", price: 158.0, desc: "4斤装，礼盒" },
+                    family: { name: "家庭装", price: 288.0, desc: "8斤装" }
+                }
+            },
+            {
+                id: 15,
+                name: "海南无核荔枝",
+                category: "lychee",
+                price: 128.0,
+                originalPrice: 158.0,
+                image: "https://kimi-web-img.moonshot.cn/img/www.wuhelizhi.com/11748aad5d346f93987d4ff0d626e2dcbc711463.jpg",
+                desc: "无核多肉，晶莹剔透，高端品质",
+                tag: "hot",
+                tagText: "爆款",
+                sales: 430,
+                specs: {
+                    normal: { name: "精品装", price: 128.0, desc: "2斤装，精选" },
+                    gift: { name: "礼盒装", price: 238.0, desc: "4斤装，高端礼盒" },
+                    family: { name: "家庭装", price: 458.0, desc: "8斤装" }
+                }
+            },
+            // 新增商品：黄皮果
+            {
+                id: 16,
+                name: "海南鸡心黄皮果",
+                category: "wampee",
+                price: 35.0,
+                originalPrice: 48.0,
+                image: "https://kimi-web-img.moonshot.cn/img/image.cnhnb.com/163b318b02dc9cf924dd3d3738d92faf9753a767.jpg",
+                desc: "酸甜可口，开胃消食，海南特产",
+                tag: "new",
+                tagText: "新品",
+                sales: 520,
+                specs: {
+                    normal: { name: "精品装", price: 35.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 65.0, desc: "4斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 118.0, desc: "8斤装，家庭实惠" }
+                }
+            },
+            // 新增商品：番荔枝（释迦果）
+            {
+                id: 17,
+                name: "海南番荔枝释迦果",
+                category: "sugarapple",
+                price: 68.0,
+                originalPrice: 88.0,
+                image: "https://kimi-web-img.moonshot.cn/img/5b0988e595225.cdn.sohucs.com/ca5bcf4acb19bb6cf4ecf4593245c08b3ef439b3.jpeg",
+                desc: "软糯香甜，奶香浓郁，佛头果",
+                tag: "hot",
+                tagText: "热销",
+                sales: 380,
+                specs: {
+                    normal: { name: "精品装", price: 68.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 128.0, desc: "4斤装，高端礼盒" },
+                    family: { name: "家庭装", price: 228.0, desc: "8斤装，家庭分享" }
+                }
+            },
+            // 新增商品：龙眼
+            {
+                id: 18,
+                name: "海南石硖龙眼",
+                category: "longan",
+                price: 42.0,
+                originalPrice: 55.0,
+                image: "https://kimi-web-img.moonshot.cn/img/g-search3.alicdn.com/881e6b407a6c7ad4ef8ddd2e5dbb0ebab5cfe795.webp",
+                desc: "果肉晶莹，甜脆多汁，滋补佳品",
+                tag: "new",
+                tagText: "新品",
+                sales: 620,
+                specs: {
+                    normal: { name: "精品装", price: 42.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 78.0, desc: "4斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 138.0, desc: "8斤装，家庭实惠" }
+                }
+            },
+            // 新增商品：杨桃
+            {
+                id: 19,
+                name: "海南红龙杨桃",
+                category: "starfruit",
+                price: 28.0,
+                originalPrice: 38.0,
+                image: "https://kimi-web-img.moonshot.cn/img/img12.360buyimg.com/c54a48e4a96b39b8605a532fa1d289ed38fa9a2c.jpg",
+                desc: "清甜多汁，五角星形，低糖水果",
+                tag: "sale",
+                tagText: "促销",
+                sales: 450,
+                specs: {
+                    normal: { name: "精品装", price: 28.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 52.0, desc: "4斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 95.0, desc: "8斤装，家庭实惠" }
+                }
+            },
+            // 新增商品：番石榴
+            {
+                id: 20,
+                name: "海南红心番石榴",
+                category: "guava",
+                price: 25.0,
+                originalPrice: 35.0,
+                image: "https://kimi-web-img.moonshot.cn/img/g-search3.alicdn.com/dd2f821a7402767ec7a5e727bf4fb7a429b0dc56.jpg",
+                desc: "软糯香甜，维C丰富，红心芭乐",
+                tag: "hot",
+                tagText: "热销",
+                sales: 780,
+                specs: {
+                    normal: { name: "精品装", price: 25.0, desc: "3斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 48.0, desc: "5斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 88.0, desc: "10斤装，家庭实惠" }
+                }
+            },
+            // 新增商品：蛋黄果
+            {
+                id: 21,
+                name: "海南蛋黄果鸡蛋果",
+                category: "eggfruit",
+                price: 48.0,
+                originalPrice: 65.0,
+                image: "https://kimi-web-img.moonshot.cn/img/img14.360buyimg.com/057b7b7b22f787eaa551662da2cdaddd59d44e98.jpg",
+                desc: "口感似蛋黄，粉糯香甜，独特风味",
+                tag: "new",
+                tagText: "新品",
+                sales: 320,
+                specs: {
+                    normal: { name: "精品装", price: 48.0, desc: "2斤装，精选大果" },
+                    gift: { name: "礼盒装", price: 88.0, desc: "4斤装，精美礼盒" },
+                    family: { name: "家庭装", price: 158.0, desc: "8斤装，家庭分享" }
+                }
+            }
+        ];
+
+        // 状态管理
+        let cart = [];
+        let currentCategory = 'all';
+        let currentProduct = null;
+        let currentSpec = 'normal';
+        let modalQuantity = 1;
+        let orders = [
+            {
+                id: "ORD20240308001",
+                status: "completed",
+                statusText: "已完成",
+                date: "2024-03-08",
+                total: 128.0,
+                items: [
+                    { name: "海南金煌芒果", spec: "精品装", quantity: 2, price: 39.9, image: products[0].image }
+                ]
+            },
+            {
+                id: "ORD20240307002",
+                status: "shipping",
+                statusText: "配送中",
+                date: "2024-03-07",
+                total: 68.0,
+                items: [
+                    { name: "海南妃子笑荔枝", spec: "精品装", quantity: 1, price: 68.0, image: products[2].image }
+                ]
+            }
+        ];
+        let currentSlide = 0;
+        let carouselInterval;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            startCarousel();
+        });
+
+        // 轮播图功能
+        function startCarousel() {
+            carouselInterval = setInterval(() => {
+                nextSlide();
+            }, 4000);
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function goToSlide(index) {
+            clearInterval(carouselInterval);
+            
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            startCarousel();
+        }
+
+        // 文化详情展开/收起
+        function toggleCultureDetail(culture) {
+            const detail = document.getElementById(`detail-${culture}`);
+            const card = document.getElementById(`culture-${culture}`);
+            const icon = card.querySelector('.expand-btn');
+            
+            if (detail.classList.contains('expanded')) {
+                detail.classList.remove('expanded');
+                icon.classList.remove('rotated');
+            } else {
+                // 先收起其他所有详情
+                document.querySelectorAll('.culture-detail').forEach(el => {
+                    el.classList.remove('expanded');
+                });
+                document.querySelectorAll('.expand-btn').forEach(el => {
+                    el.classList.remove('rotated');
+                });
+                
+                // 展开当前详情
+                detail.classList.add('expanded');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // 滚动到指定文化
+        function scrollToCulture(culture) {
+            setTimeout(() => {
+                const element = document.getElementById(`culture-${culture}`);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 100);
+        }
+
+        // 渲染商品列表
+        function renderProducts(filter = 'all', searchTerm = '') {
+            const container = document.getElementById('productList');
+            let filtered = products;
+            
+            if (filter !== 'all') {
+                const categoryMap = {
+                    'mango': ['mango'],
+                    'coconut': ['coconut'],
+                    'lychee': ['lychee'],
+                    'durian': ['durian'],
+                    'pitaya': ['pitaya'],
+                    'jackfruit': ['jackfruit'],
+                    'papaya': ['papaya'],
+                    'waxapple': ['waxapple'],
+                    'passionfruit': ['passionfruit'],
+                    'combo': ['combo'],
+                    'old-coconut': ['coconut'],
+                    'wampee': ['wampee'],
+                    'sugarapple': ['sugarapple'],
+                    'longan': ['longan'],
+                    'starfruit': ['starfruit'],
+                    'guava': ['guava'],
+                    'eggfruit': ['eggfruit']
+                };
+                
+                const targetCategories = categoryMap[filter] || [filter];
+                filtered = products.filter(p => targetCategories.includes(p.category));
+            }
+            
+            if (searchTerm) {
+                filtered = products.filter(p => p.name.includes(searchTerm) || p.desc.includes(searchTerm));
+            }
+            
+            container.innerHTML = filtered.map(product => `
+                <div class="product-card cursor-pointer group" onclick="openProductModal(${product.id})">
+                    <div class="relative overflow-hidden aspect-square bg-gray-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-2 left-2 px-2 py-1 rounded-full text-xs font-bold text-white ${getTagClass(product.tag)}">
+                            ${product.tagText}
+                        </span>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-gray-800 text-sm mb-1 line-clamp-1">${product.name}</h4>
+                        <p class="text-xs text-gray-500 mb-2 line-clamp-1">${product.desc}</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <span class="price-tag">¥${product.price}</span>
+                                <span class="original-price ml-1">¥${product.originalPrice}</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); quickAddToCart(${product.id})" 
+                                class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center hover:bg-amber-200 transition active:scale-90">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">已售 ${product.sales}+</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getTagClass(tag) {
+            const classes = { hot: 'bg-red-500', new: 'bg-green-500', sale: 'bg-orange-500' };
+            return classes[tag] || 'bg-gray-500';
+        }
+
+        // 切换Tab
+        function switchTab(tab) {
+            ['home', 'category', 'culture', 'cart', 'order', 'profile'].forEach(t => {
+                const el = document.getElementById(t + 'Page');
+                if (el) el.classList.add('hidden');
+            });
+            
+            const targetPage = document.getElementById(tab + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+            
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('tab-active');
+                el.classList.add('text-gray-400');
+                if (el.dataset.tab === tab) {
+                    el.classList.add('tab-active');
+                    el.classList.remove('text-gray-400');
+                }
+            });
+            
+            if (tab === 'cart') renderCart();
+            if (tab === 'order') renderOrders();
+        }
+
+        // 显示订单页面（从我的页面进入）
+        function showOrderPage() {
+            switchTab('order');
+        }
+
+        // 筛选分类
+        function filterCategory(category) {
+            currentCategory = category;
+            renderProducts(category);
+            showToast(`已筛选：${getCategoryName(category)}`);
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                mango: '芒果', coconut: '椰子', lychee: '荔枝', 
+                durian: '榴莲', pitaya: '火龙果', jackfruit: '菠萝蜜',
+                papaya: '木瓜', waxapple: '莲雾', passionfruit: '百香果',
+                combo: '椰子鸡套餐', 'old-coconut': '老椰子',
+                wampee: '黄皮果', sugarapple: '番荔枝', longan: '龙眼',
+                starfruit: '杨桃', guava: '番石榴', eggfruit: '蛋黄果'
+            };
+            return names[cat] || cat;
+        }
+
+        // 搜索功能
+        function toggleSearch() {
+            const bar = document.getElementById('searchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') {
+                const term = e.target.value;
+                renderProducts('all', term);
+                showToast(`搜索：${term}`);
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            renderProducts(currentCategory);
+        }
+
+        // 商品详情模态框
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProduct = product;
+            currentSpec = 'normal';
+            modalQuantity = 1;
+            
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalDesc').textContent = product.desc;
+            
+            updateModalPrice();
+            
+            const tagEl = document.getElementById('modalTag');
+            tagEl.textContent = product.tagText;
+            tagEl.className = `inline-block px-3 py-1 rounded-full text-xs font-bold text-white ${getTagClass(product.tag)}`;
+            
+            document.querySelectorAll('.spec-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-amber-500', 'bg-amber-50', 'text-amber-700');
+                btn.classList.add('border-gray-200', 'text-gray-600');
+            });
+            document.getElementById('spec-normal').classList.add('active', 'border-amber-500', 'bg-amber-50', 'text-amber-700');
+            document.getElementById('spec-normal').classList.remove('border-gray-200', 'text-gray-600');
+            
+            document.getElementById('specDesc').textContent = product.specs.normal.desc;
+            document.getElementById('modalQuantity').textContent = modalQuantity;
+            
+            document.getElementById('productModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalPrice() {
+            if (!currentProduct) return;
+            const spec = currentProduct.specs[currentSpec];
+            document.getElementById('modalPrice').textContent = `¥${spec.price}`;
+            document.getElementById('modalOriginalPrice').textContent = `¥${currentProduct.originalPrice}`;
+        }
+
+        function selectSpec(spec) {
+            currentSpec = spec;
+            
+            document.querySelectorAll('.spec-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-amber-500', 'bg-amber-50', 'text-amber-700');
+                btn.classList.add('border-gray-200', 'text-gray-600');
+            });
+            
+            const activeBtn = document.getElementById(`spec-${spec}`);
+            activeBtn.classList.add('active', 'border-amber-500', 'bg-amber-50', 'text-amber-700');
+            activeBtn.classList.remove('border-gray-200', 'text-gray-600');
+            
+            const specData = currentProduct.specs[spec];
+            document.getElementById('specDesc').textContent = specData.desc;
+            updateModalPrice();
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeModalQuantity(delta) {
+            modalQuantity = Math.max(1, modalQuantity + delta);
+            document.getElementById('modalQuantity').textContent = modalQuantity;
+        }
+
+        // 购物车功能
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            addToCart(product, 'normal', 1);
+        }
+
+        function addToCartFromModal() {
+            if (currentProduct) {
+                addToCart(currentProduct, currentSpec, modalQuantity);
+                closeModal();
+            }
+        }
+
+        function addToCart(product, spec, quantity) {
+            const specData = product.specs[spec];
+            const cartItem = {
+                id: product.id,
+                name: product.name,
+                spec: specData.name,
+                specKey: spec,
+                price: specData.price,
+                image: product.image,
+                quantity: quantity
+            };
+            
+            const existing = cart.find(item => item.id === product.id && item.specKey === spec);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                cart.push(cartItem);
+            }
+            updateCartUI();
+            showToast(`已添加 ${product.name} (${specData.name}) x${quantity}`);
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const badge = document.getElementById('navCartBadge');
+            if (totalCount > 0) {
+                badge.textContent = totalCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+            
+            document.getElementById('cartCount').textContent = `(${totalCount})`;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartList');
+            const emptyEl = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            
+            emptyEl.classList.add('hidden');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            container.innerHTML = cart.map((item, index) => `
+                <div class="glass-effect rounded-2xl p-4 flex items-center gap-3 shadow-sm border border-amber-100">
+                    <img src="${item.image}" class="w-20 h-20 rounded-xl object-cover bg-gray-100 border border-gray-100">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-gray-800 truncate">${item.name}</h4>
+                        <p class="text-xs text-amber-600 mt-1">${item.spec}</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="price-tag">¥${item.price}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateQuantity(${index}, -1)" class="w-7 h-7 rounded-lg border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${index}, 1)" class="w-7 h-7 rounded-lg border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 p-2 transition">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            `).join('') + `
+                <div class="mt-6 glass-effect rounded-2xl p-5 space-y-3 shadow-sm border border-amber-100">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">商品总价</span>
+                        <span class="font-medium">¥${total.toFixed(2)}</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">运费</span>
+                        <span class="text-green-600">免运费</span>
+                    </div>
+                    <div class="border-t border-gray-200 pt-3 flex justify-between items-center">
+                        <span class="text-gray-700 font-medium">合计</span>
+                        <span class="text-2xl font-bold text-red-500">¥${total.toFixed(2)}</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-gradient-to-r from-red-500 to-pink-600 text-white py-3.5 rounded-xl font-bold shadow-lg hover:shadow-xl transition active:scale-[0.98]">
+                        立即结算
+                    </button>
+                </div>
+            `;
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+            updateCartUI();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            renderCart();
+            showToast('已移除商品');
+        }
+
+        // 订单功能
+        function renderOrders(filter = 'all') {
+            const container = document.getElementById('orderList');
+            let filtered = orders;
+            
+            if (filter !== 'all') {
+                filtered = orders.filter(o => o.status === filter);
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-3xl mb-4">📦</div>
+                        <p class="text-gray-500 text-sm">暂无订单</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.map(order => `
+                <div class="glass-effect rounded-2xl p-4 space-y-3 shadow-sm border border-amber-100">
+                    <div class="flex justify-between items-center text-xs border-b border-gray-100 pb-2">
+                        <span class="text-gray-500 font-mono">${order.id}</span>
+                        <span class="${getStatusColor(order.status)} font-medium px-2 py-1 rounded-full bg-gray-50">${order.statusText}</span>
+                    </div>
+                    <div class="space-y-3">
+                        ${order.items.map(item => `
+                            <div class="flex items-center gap-3">
+                                <img src="${item.image}" class="w-16 h-16 rounded-lg object-cover bg-gray-100 border border-gray-100">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-medium text-gray-800 truncate">${item.name}</h4>
+                                    <p class="text-xs text-gray-500">${item.spec} x${item.quantity}</p>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥${item.price}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                        <span class="text-xs text-gray-500">${order.date}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-gray-600">实付</span>
+                            <span class="font-bold text-red-500">¥${order.total}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusColor(status) {
+            const colors = { pending: 'text-orange-600', shipping: 'text-blue-600', completed: 'text-green-600' };
+            return colors[status] || 'text-gray-600';
+        }
+
+        function filterOrders(status) {
+            renderOrders(status);
+        }
+
+        // 结算
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('购物车是空的');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const newOrder = {
+                id: 'ORD' + Date.now().toString().slice(-8),
+                status: 'pending',
+                statusText: '待付款',
+                date: new Date().toISOString().split('T')[0],
+                total: total,
+                items: [...cart]
+            };
+            
+            orders.unshift(newOrder);
+            cart = [];
+            updateCartUI();
+            switchTab('order');
+            showToast('订单创建成功！');
+        }
+
+        function buyNow() {
+            addToCartFromModal();
+            checkout();
+        }
+
+        // 工具函数
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2000);
+        }
+
+        function showMessage() {
+            showToast('暂无新消息');
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productList').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sortProducts(type) {
+            showToast('已按' + (type === 'hot' ? '热销' : type === 'price' ? '价格' : '新品') + '排序');
+        }
+
+        // 其他功能
+        function showFavorites() { showToast('我的收藏：12件商品'); }
+        function showCoupons() { showToast('优惠券：5张可用'); }
+        function showPoints() { showToast('当前积分：2800分'); }
+        function showAddress() { showToast('收货地址管理'); }
+        function showService() { showToast('客服中心：在线时间为9:00-22:00'); }
+        function showSettings() { showToast('设置页面'); }
+        function confirmLogout() { 
+            if(confirm('确定要退出登录吗？')) showToast('已退出登录');
+        }
+
+        // 点击外部关闭
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
